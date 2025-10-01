@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Cuenta | CineMach</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/register.css">
+    <!-- Estilos base de Choices.js -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+</head>
+<body>
+    <div class="auth-page active" id="registerPage">
+        <button class="auth-close" onclick="window.location.href='inicio.html'">×</button>
+        <div class="auth-container">
+            <h2 class="auth-title">Crear Cuenta</h2>
+            <form class="auth-form" onsubmit="handleRegister(event)">
+                <input type="text" class="auth-input" name="nombreUsuario" placeholder="Nombre completo" required>
+                <input type="email" class="auth-input" name="emailUsuario" placeholder="Correo electrónico" required>
+                <input type="password" class="auth-input" name="contraseñaUsuario" placeholder="Contraseña" required>
+                <input type="password" class="auth-input" name="confirmPassword" placeholder="Confirmar contraseña" required>
+
+                <!-- Selección de géneros favoritos -->
+                <label for="generosFavoritosUsuario">Géneros favoritos:</label>
+                <select id="generosFavoritosUsuario" name="generosFavoritosUsuario" multiple required>
+                    <option value="Accion">Acción</option>
+                    <option value="Comedia">Comedia</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Terror">Terror</option>
+                    <option value="Ciencia Ficcion">Ciencia Ficción</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Aventura">Aventura</option>
+                    <option value="Documental">Documental</option>
+                </select>
+                <small>Selecciona hasta 4 géneros</small>
+
+                <button type="submit" class="auth-submit">Crear Cuenta</button>
+            </form>
+            <p class="auth-switch">
+                ¿Ya tienes cuenta? 
+                <a class="auth-link" href="login.html">Inicia sesión aquí</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Script de Choices.js -->
+    <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+
+    <script>
+    async function handleRegister(event) {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+
+        const nombreUsuario = formData.get('nombreUsuario');
+        const emailUsuario = formData.get('emailUsuario');
+        const contraseñaUsuario = formData.get('contraseñaUsuario');
+        const confirmPassword = formData.get('confirmPassword');
+
+        // Recoger múltiples géneros
+        const generosFavoritosUsuario = formData.getAll('generosFavoritosUsuario');
+
+        // Validar contraseñas
+        if (contraseñaUsuario !== confirmPassword) {
+            alert('Las contraseñas no coinciden');
+            return;
+        }
+
+        // Validar máximo 4 géneros
+        if (generosFavoritosUsuario.length > 4) {
+            alert('Solo puedes seleccionar hasta 4 géneros favoritos');
+            return;
+        }
+
+        try {
+            const res = await fetch('/api/auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    nombreUsuario,
+                    emailUsuario,
+                    contraseñaUsuario,
+                    generosFavoritosUsuario
+                })
+            });
+
+            const data = await res.json();
+
+            if (res.ok) {
+                alert(`🎉 Registro exitoso, bienvenido ${data.usuario.nombreUsuario}`);
+                window.location.href = 'login.html';
+            } else {
+                alert(data.message || 'Error en el registro');
+            }
+        } catch (err) {
+            alert('Error de conexión');
+        }
+    }
+
+    // 👉 Activar Choices.js con límite de 4
+    document.addEventListener("DOMContentLoaded", () => {
+        const generosSelect = new Choices('#generosFavoritosUsuario', {
+            removeItemButton: true,
+            maxItemCount: 4,
+            searchEnabled: false,
+            placeholder: false,
+            placeholderValue: null,
+            itemSelectText: '',
+        });
+    });
+    </script>
+</body>
+</html>

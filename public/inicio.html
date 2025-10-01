@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMach | Inicio</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo" onclick="window.location.href='inicio.html'">CineMach</div>
+            <div class="nav-right">
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Buscar películas..." id="searchInput">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </div>
+                <div class="auth-buttons" id="authButtons">
+                    <button class="login-btn" onclick="window.location.href='login.html'">Iniciar Sesión</button>
+                </div>
+                <div class="user-menu" id="userMenu">
+                    <div class="user-avatar" onclick="toggleUserDropdown()" id="userAvatar">U</div>
+                    <div class="user-dropdown" id="userDropdown" style="display: none;">
+                        <div class="user-dropdown-item" onclick="window.location.href='perfil.html'">Mi Perfil</div>
+                        <div class="user-dropdown-item">Mi Lista</div>
+                        <div class="user-dropdown-item">Configuración</div>
+                        <div class="user-dropdown-item" onclick="logout()">Cerrar Sesión</div>
+                    </div>
+                    <script>
+                        document.addEventListener("DOMContentLoaded", () => {
+                            const usuario = JSON.parse(localStorage.getItem("usuario"));
+                            const token = localStorage.getItem("token");
+
+                            const authButtons = document.getElementById("authButtons");
+                            const userDropdown = document.getElementById("userDropdown");
+                            const userAvatar = document.getElementById("userAvatar");
+
+                            if (!usuario || !token) {
+                                // Si no hay sesion -> volver al login
+                                window.location.href = "login.html";
+                                return;
+                            }
+
+                            // Mostrar el menu de usuario
+                            authButtons.style.display = "none";
+                            //Mostrar el avatar y el dropdown
+                            userMenu.style.display = "flex";
+
+                            // Perzonalizar con el nombre de usuario
+                            userAvatar.textContent = usuario.nombreUsuario[0].toUpperCase();
+
+                            const perfilItem = document.createElement("div");
+                            perfilItem.classList.add("user-dropdown-item");
+                            perfilItem.innerText = "👤 " + usuario.nombreUsuario;
+                            userDropdown.insertBefore(perfilItem, userDropdown.firstChild);
+                        });
+
+                        function logout() {
+                            localStorage.removeItem("token");
+                            localStorage.removeItem("usuario");
+                            window.location.href = "login.html";
+                        }
+                    </script>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Page -->
+    <div class="main-page" id="mainPage">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Descubre tu próxima película favorita</h1>
+                <p class="hero-description">Recomendaciones personalizadas y curadas especialmente para ti. Explora un mundo de historias increíbles.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5,3 19,12 5,21"></polygon>
+                        </svg>
+                        Reproducir
+                    </button>
+                    <button class="btn btn-secondary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                        Más información
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Featured Carousel -->
+            <section class="section">
+                <h2 class="section-title">Destacadas</h2>
+                <div class="carousel-container">
+                    <div class="carousel">
+                        <div class="carousel-track" id="carouselTrack">
+                            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1489599904471-c5b049c8b4cf?w=1200&h=400&fit=crop')">
+                                <div class="carousel-content">
+                                    <h3 class="carousel-title">Dune: Parte Dos</h3>
+                                    <p class="carousel-description">Paul Atreides se une a Chani y los Fremen mientras busca venganza contra los conspiradores que destruyeron a su familia.</p>
+                                    <button class="btn btn-primary">Ver ahora</button>
+                                </div>
+                            </div>
+                            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=1200&h=400&fit=crop')">
+                                <div class="carousel-content">
+                                    <h3 class="carousel-title">Blade Runner 2099</h3>
+                                    <p class="carousel-description">Una nueva historia en el universo cyberpunk que explora los límites entre humanidad e inteligencia artificial.</p>
+                                    <button class="btn btn-primary">Ver ahora</button>
+                                </div>
+                            </div>
+                            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=1200&h=400&fit=crop')">
+                                <div class="carousel-content">
+                                    <h3 class="carousel-title">Inception: Origins</h3>
+                                    <p class="carousel-description">Sumérgete en una nueva capa de realidad donde los sueños se convierten en campos de batalla.</p>
+                                    <button class="btn btn-primary">Ver ahora</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-nav carousel-prev" onclick="moveCarousel(-1)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15,18 9,12 15,6"></polyline>
+                        </svg>
+                    </button>
+                    <button class="carousel-nav carousel-next" onclick="moveCarousel(1)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9,6 15,12 9,18"></polyline>
+                        </svg>
+                    </button>
+                    <div class="carousel-dots" id="carouselDots"></div>
+                </div>
+            </section>
+
+            <!-- Categories -->
+            <div class="categories">
+                <button class="category-btn active" onclick="filterMovies('all')">Todas</button>
+                <button class="category-btn" onclick="filterMovies('recommended')">Recomendadas</button>
+                <button class="category-btn" onclick="filterMovies('action')">Acción</button>
+                <button class="category-btn" onclick="filterMovies('comedy')">Comedia</button>
+                <button class="category-btn" onclick="filterMovies('drama')">Drama</button>
+                <button class="category-btn" onclick="filterMovies('terror')">Terror</button>
+                <button class="category-btn" onclick="filterMovies('sci-fi')">Ciencia Ficción</button>
+                <button class="category-btn" onclick="filterMovies('romance')">Romance</button>
+                <button class="category-btn" onclick="filterMovies('Adventure')">Aventura</button>
+                <button class="category-btn" onclick="filterMovies('documental')">Documental</button>
+            </div>
+
+            <!-- Movies Section -->
+            <section class="section">
+                <h2 class="section-title">Recomendaciones para ti</h2>
+                <div class="movies-grid" id="moviesGrid">
+                    <!-- Movie Cards -->
+                    <div class="movie-card" data-category="recommended drama" onclick="openMovieDetail('The Pursuit of Happiness', 'Drama profundo sobre la búsqueda de la felicidad en tiempos difíciles. Una historia emotiva que toca el corazón y inspira a nunca rendirse ante las adversidades de la vida.', '2024', '8.5', '🎭')">
+                        <div class="movie-poster">🎭</div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">The Pursuit of Happiness</h3>
+                            <div class="movie-meta">
+                                <span>2024</span>
+                                <div class="rating">
+                                    <svg class="star" viewBox="0 0 24 24" fill="currentColor">
+                                        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                                    </svg>
+                                    <span>8.5</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="movie-card" data-category="trending action" onclick="openMovieDetail('Thunder Strike', 'Acción explosiva con efectos especiales de última generación. Una película que mantiene al espectador al borde del asiento desde el primer minuto hasta el final.', '2024', '7.8', '⚡')">
+                        <div class="movie-poster">⚡</div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">Thunder Strike</h3>
+                            <div class="movie-meta">
+                                <span>2024</span>
+                                <div class="rating">
+                                    <svg class="star" viewBox="0 0 24 24" fill="currentColor">
+                                        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                                    </svg>
+                                    <span>7.8</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="movie-card" data-category="recommended sci-fi" onclick="openMovieDetail('Stellar Journey', 'Ciencia ficción épica que explora los confines del universo conocido. Una odyssey visual impresionante que redefine los límites de la imaginación cinematográfica.', '2023', '9.1', '🚀')">
+                        <div class="movie-poster">🚀</div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">Stellar Journey</h3>
+                            <div class="movie-meta">
+                                <span>2023</span>
+                                <div class="rating">
+                                    <svg class="star" viewBox="0 0 24 24" fill="currentColor">
+                                        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                                    </svg>
+                                    <span>9.1</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="movie-card" data-category="comedy trending" onclick="openMovieDetail('Laugh Out Loud', 'Comedia fresca y divertida que garantiza risas de principio a fin. Un enfoque moderno del humor que conecta con audiencias de todas las edades.', '2024', '7.3', '😄')">
+                        <div class="movie-poster">😄</div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">Laugh Out Loud</h3>
+                            <div class="movie-meta">
+                                <span>2024</span>
+                                <div class="rating">
+                                    <svg class="star" viewBox="0 0 24 24" fill="currentColor">
+                                        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                                    </svg>
+                                    <span>7.3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="movie-card" data-category="action recommended" onclick="openMovieDetail('Fire Storm', 'Thriller de acción con secuencias de persecución memorables. Una producción de alto presupuesto que combina adrenalina pura con una narrativa sólida.', '2024', '8.2', '🔥')">
+                        <div class="movie-poster">🔥</div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">Fire Storm</h3>
+                            <div class="movie-meta">
+                                <span>2024</span>
+                                <div class="rating">
+                                    <svg class="star" viewBox="0 0 24 24" fill="currentColor">
+                                        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                                    </svg>
+                                    <span>8.2</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="movie-card" data-category="drama" onclick="openMovieDetail('Midnight Dreams', 'Drama nocturno que explora los sueños y pesadillas urbanas. Una reflexión poética sobre la vida moderna y los deseos más profundos del ser humano.', '2023', '8.7', '💫')">
+                        <div class="movie-poster">💫</div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">Midnight Dreams</h3>
+                            <div class="movie-meta">
+                                <span>2023</span>
+                                <div class="rating">
+                                    <svg class="star" viewBox="0 0 24 24" fill="currentColor">
+                                        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                                    </svg>
+                                    <span>8.7</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="movie-card" data-category="sci-fi trending" onclick="openMovieDetail('Cosmic Voyage', 'Aventura espacial que desafía los límites de la física. Una experiencia cinematográfica inmersiva que transporta al espectador a galaxias lejanas.', '2024', '8.9', '🌌')">
+                        <div class="movie-poster">🌌</div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">Cosmic Voyage</h3>
+                            <div class="movie-meta">
+                                <span>2024</span>
+                                <div class="rating">
+                                    <svg class="star" viewBox="0 0 24 24" fill="currentColor">
+                                        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                                    </svg>
+                                    <span>8.9</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="movie-card" data-category="comedy" onclick="openMovieDetail('The Great Comedy', 'Comedia clásica reinventada para la era moderna. Una mezcla perfecta de humor inteligente y situaciones hilarantes que harán reír a toda la familia.', '2024', '7.6', '🎪')">
+                        <div class="movie-poster">🎪</div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">The Great Comedy</h3>
+                            <div class="movie-meta">
+                                <span>2024</span>
+                                <div class="rating">
+                                    <svg class="star" viewBox="0 0 24 24" fill="currentColor">
+                                        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                                    </svg>
+                                    <span>7.6</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Movie Detail Page -->
+    <div class="movie-detail-page" id="movieDetailPage">
+        <button class="close-btn" onclick="closeMovieDetail()">×</button>
+        <div class="movie-detail-header" id="movieDetailHeader">
+            <div class="movie-detail-content">
+                <h1 class="movie-detail-title" id="movieDetailTitle">Título de la Película</h1>
+                <div class="movie-detail-meta">
+                    <span id="movieDetailYear">2024</span>
+                    <span id="movieDetailRating">★ 8.5</span>
+                    <span>2h 15min</span>
+                </div>
+                <p class="movie-detail-description" id="movieDetailDescription">
+                    Descripción de la película...
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5,3 19,12 5,21"></polygon>
+                        </svg>
+                        Reproducir
+                    </button>
+                    <button class="btn btn-secondary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"></path>
+                        </svg>
+                        Mi Lista
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="movie-detail-info">
+            <div class="movie-detail-section">
+                <h3>Sinopsis</h3>
+                <p id="movieDetailSynopsis">Una experiencia cinematográfica única que combina elementos visuales impresionantes con una narrativa envolvente. Esta película explora temas profundos mientras entretiene con secuencias memorables.</p>
+            </div>
+            <div class="movie-detail-section">
+                <h3>Reparto</h3>
+                <p>Actor Principal, Actriz Principal, Actor Secundario, Directora</p>
+            </div>
+            <div class="movie-detail-section">
+                <h3>Géneros</h3>
+                <p>Drama, Acción, Thriller</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Carousel functionality
+        let currentSlide = 0;
+        const totalSlides = 3;
+
+        function createCarouselDots() {
+            const dotsContainer = document.getElementById('carouselDots');
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'carousel-dot';
+                if (i === 0) dot.classList.add('active');
+                dot.onclick = () => goToSlide(i);
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function moveCarousel(direction) {
+            currentSlide += direction;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            
+            const track = document.getElementById('carouselTrack');
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            updateCarouselDots();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            const track = document.getElementById('carouselTrack');
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            updateCarouselDots();
+        }
+
+        function updateCarouselDots() {
+            const dots = document.querySelectorAll('.carousel-dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        // Auto-play carousel
+        setInterval(() => {
+            moveCarousel(1);
+        }, 5000);
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const movieCards = document.querySelectorAll('.movie-card');
+
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            movieCards.forEach(card => {
+                const title = card.querySelector('.movie-title').textContent.toLowerCase();
+                if (title.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Filter functionality
+        function filterMovies(category) {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            movieCards.forEach(card => {
+                if (category === 'all' || card.dataset.category.includes(category)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Movie detail functionality
+        function openMovieDetail(title, description, year, rating, emoji) {
+            document.getElementById('movieDetailTitle').textContent = title;
+            document.getElementById('movieDetailDescription').textContent = description;
+            document.getElementById('movieDetailSynopsis').textContent = description;
+            document.getElementById('movieDetailYear').textContent = year;
+            document.getElementById('movieDetailRating').textContent = `★ ${rating}`;
+            const header = document.getElementById('movieDetailHeader');
+            header.style.backgroundImage = `url('https://images.unsplash.com/photo-1489599904471-c5b049c8b4cf?w=1200&h=600&fit=crop')`;
+            document.getElementById('movieDetailPage').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMovieDetail() {
+            document.getElementById('movieDetailPage').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function toggleUserDropdown() {
+            const dropdown = document.getElementById('userDropdown');
+            if (dropdown.style.display === "none" || dropdown.style.display === "") {
+                dropdown.style.display = "block";
+            } else {
+                dropdown.style.display = "none";
+                }
+        }
+
+        function logout() {
+            document.getElementById('authButtons').classList.remove('hidden');
+            document.getElementById('userMenu').classList.remove('active');
+            document.getElementById('userDropdown').classList.remove('active');
+        }
+
+        document.addEventListener('click', function(event) {
+            const userMenu = document.getElementById('userMenu');
+            const dropdown = document.getElementById('userDropdown');
+            if (!userMenu.contains(event.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+        /*
+        window.addEventListener('load', function() {
+            document.getElementById('authButtons').classList.remove('hidden');
+            document.getElementById('userMenu').classList.remove('active');
+        });
+        */
+        createCarouselDots();
+    </script>
+
+</body>
+</html>

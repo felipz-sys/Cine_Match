@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar Sesión | CineMatch</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="auth-page active" id="loginPage">
+        <button class="auth-close" onclick="window.location.href='inicio.html'">×</button>
+        <div class="auth-container">
+            <h2 class="auth-title">Iniciar Sesión</h2>
+            <form class="auth-form" id="loginForm">
+                <input type="email" class="auth-input" name="emailUsuario" placeholder="Correo electrónico" required>
+                <input type="password" class="auth-input" name="contraseñaUsuario" placeholder="Contraseña" required>
+                <button type="submit" class="auth-submit">Iniciar Sesión</button>
+            </form>
+            <p class="auth-switch">
+                ¿No tienes cuenta? 
+                <a class="auth-link" href="register.html">Regístrate aquí</a>
+            </p>
+            <div id="loginMessage" style="margin-top: 15px; color: #ffb347;"></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const formData = new FormData(event.target);
+            const emailUsuario = formData.get("emailUsuario");
+            const contraseñaUsuario = formData.get("contraseñaUsuario");
+
+            try {
+                const resp = await fetch("/api/auth/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ emailUsuario, contraseñaUsuario })
+                });
+
+                const data = await resp.json();
+                const msg = document.getElementById("loginMessage");
+
+                if (resp.ok) {
+                    // Guardar token en localStorage
+                    localStorage.setItem("token", data.token);
+                    localStorage.setItem("usuario", JSON.stringify(data.usuario));
+
+                    msg.style.color = "lightgreen";
+                    msg.innerText = "✅ Bienvenido " + data.usuario.nombreUsuario;
+
+                    // Redirigir al inicio
+                    setTimeout(() => {
+                        window.location.href = "inicio.html";
+                    }, 1000);
+                } else {
+                    msg.style.color = "salmon";
+                    msg.innerText = data.message || "Error en las credenciales";
+                }
+            } catch (error) {
+                console.error("Error en login:", error);
+                document.getElementById("loginMessage").innerText = "⚠️ Error en el servidor";
+            }
+        });
+    </script>
+</body>
+</html>
